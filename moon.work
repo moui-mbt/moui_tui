@@ -1,0 +1,9 @@
+members = [
+  "./moui_tui_renderer",
+  "./moui_tui_host",
+  "./examples/tui_layers",
+  "./examples/counter",
+  "./moui_tests",
+  "../MoUI/moui",
+  "../MoUI/moui_terminal",
+]

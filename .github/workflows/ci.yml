@@ -1,0 +1,177 @@
+name: MoUI-TUI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: moui-tui-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+# The TUI host is POSIX-only. Windows is explicitly out of scope.
+jobs:
+  linux:
+    name: Linux TUI stack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: MoUI-TUI
+    steps:
+      - name: Checkout MoUI-TUI
+        uses: actions/checkout@v5
+        with:
+          path: MoUI-TUI
+
+      - name: Checkout pinned MoUI sibling
+        uses: actions/checkout@v5
+        with:
+          repository: wzzc-dev/MoUI
+          ref: 0df75b6d909d1d42229fc25105f9446ec81bb979
+          path: MoUI
+
+      - name: Set up MoonBit
+        shell: bash
+        run: bash scripts/install-moonbit.sh
+
+      - name: Install native build tools
+        shell: bash
+        run: sudo apt-get update && sudo apt-get install -y build-essential
+
+      - name: Update MoonBit registry
+        shell: bash
+        run: sh scripts/ci-moon-update.sh
+
+      - name: Cache MoonBit and dependencies
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.moon
+            MoUI-TUI/.mooncakes
+          key: ${{ runner.os }}-moui-tui-moon-${{ hashFiles('MoUI-TUI/.moonbit-toolchain', 'MoUI-TUI/moon.work', 'MoUI-TUI/**/moon.mod', 'MoUI/moui/moon.mod', 'MoUI/moui_terminal/moon.mod') }}
+          restore-keys: |
+            ${{ runner.os }}-moui-tui-moon-
+
+      - name: Check sibling checkout
+        shell: bash
+        run: node scripts/check-sibling-mo-ui.mjs --require-pinned
+
+      - name: Check provider compatibility contract
+        shell: bash
+        run: node scripts/check-tui-compatibility.mjs
+
+      - name: Check formatting
+        shell: bash
+        run: moon fmt --check
+
+      - name: Check the external workspace
+        shell: bash
+        run: moon check --target native
+
+      - name: Test renderer
+        shell: bash
+        run: moon test moui_tui_renderer --target native
+
+      - name: Test host
+        shell: bash
+        run: moon test moui_tui_host --target native
+
+      - name: Test compatibility contract
+        shell: bash
+        run: moon test moui_tests/tui_compatibility --target native
+
+      - name: Run real-PTY acceptance smoke
+        shell: bash
+        run: sh scripts/tui-pty-smoke.sh
+
+      - name: Upload PTY failure evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: moui-tui-linux-pty-evidence
+          path: MoUI-TUI/artifacts/smoke/tui-pty-smoke/
+          if-no-files-found: warn
+
+  macos:
+    name: macOS TUI stack
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: MoUI-TUI
+    steps:
+      - name: Checkout MoUI-TUI
+        uses: actions/checkout@v5
+        with:
+          path: MoUI-TUI
+
+      - name: Checkout pinned MoUI sibling
+        uses: actions/checkout@v5
+        with:
+          repository: wzzc-dev/MoUI
+          ref: 0df75b6d909d1d42229fc25105f9446ec81bb979
+          path: MoUI
+
+      - name: Set up MoonBit
+        shell: bash
+        run: bash scripts/install-moonbit.sh
+
+      - name: Update MoonBit registry
+        shell: bash
+        run: sh scripts/ci-moon-update.sh
+
+      - name: Cache MoonBit and dependencies
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.moon
+            MoUI-TUI/.mooncakes
+          key: ${{ runner.os }}-moui-tui-moon-${{ hashFiles('MoUI-TUI/.moonbit-toolchain', 'MoUI-TUI/moon.work', 'MoUI-TUI/**/moon.mod', 'MoUI/moui/moon.mod', 'MoUI/moui_terminal/moon.mod') }}
+          restore-keys: |
+            ${{ runner.os }}-moui-tui-moon-
+
+      - name: Check sibling checkout
+        shell: bash
+        run: node scripts/check-sibling-mo-ui.mjs --require-pinned
+
+      - name: Check provider compatibility contract
+        shell: bash
+        run: node scripts/check-tui-compatibility.mjs
+
+      - name: Check formatting
+        shell: bash
+        run: moon fmt --check
+
+      - name: Check the external workspace
+        shell: bash
+        run: moon check --target native
+
+      - name: Test renderer
+        shell: bash
+        run: moon test moui_tui_renderer --target native
+
+      - name: Test host
+        shell: bash
+        run: moon test moui_tui_host --target native
+
+      - name: Test compatibility contract
+        shell: bash
+        run: moon test moui_tests/tui_compatibility --target native
+
+      - name: Run real-PTY acceptance smoke
+        shell: bash
+        run: sh scripts/tui-pty-smoke.sh
+
+      - name: Upload PTY failure evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: moui-tui-macos-pty-evidence
+          path: MoUI-TUI/artifacts/smoke/tui-pty-smoke/
+          if-no-files-found: warn
