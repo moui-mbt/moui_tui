@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/core/json",
+  "moonbitlang/x/fs",
+  "wzzc-dev/moui/render",
+  "wzzc-dev/moui_tui_renderer" @tui_renderer,
+} for "test"
+
+supported_targets = "+native"
+
+options(
+  targets: { },
+)

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "providerId": "tui-ansi",
+  "backend": "TerminalAnsiNative",
+  "family": "Terminal",
+  "backendLabel": "terminal-ansi-native",
+  "shortLabel": "tui",
+  "familyLabel": "terminal",
+  "moduleVersions": {
+    "moui_tui_renderer": "0.10.7",
+    "moui_tui_host": "0.10.7"
+  }
+}
