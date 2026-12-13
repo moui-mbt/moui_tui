@@ -46,7 +46,7 @@ From `MoUI-TUI`'s parent directory:
 ```sh
 git clone https://github.com/wzzc-dev/MoUI.git MoUI
 git -C MoUI checkout 0df75b6d909d1d42229fc25105f9446ec81bb979
-git clone https://github.com/wzzc-dev/MoUI-TUI.git MoUI-TUI
+git clone https://github.com/moui-mbt/moui_tui.git MoUI-TUI
 ```
 
 The initial pin is MoUI `main` at

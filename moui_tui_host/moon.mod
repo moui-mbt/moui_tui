@@ -11,7 +11,7 @@ import {
   "wzzc-dev/moui_tui_renderer@0.10.7",
 }
 
-repository = "https://github.com/wzzc-dev/MoUI-TUI.git"
+repository = "https://github.com/moui-mbt/moui_tui.git"
 
 license = "Apache-2.0"
 

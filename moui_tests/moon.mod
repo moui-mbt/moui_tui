@@ -11,7 +11,7 @@ import {
   "moonbitlang/x@0.5.6",
 }
 
-repository = "https://github.com/wzzc-dev/MoUI-TUI.git"
+repository = "https://github.com/moui-mbt/moui_tui.git"
 
 license = "Apache-2.0"
 
