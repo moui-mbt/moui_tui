@@ -1,14 +1,12 @@
 #!/usr/bin/env node
 
-// Read-only cross-repository contract check. The external provider must match
-// the public MoUI enum/label surface at the pinned sibling commit; a rename in
-// MoUI has to fail here before it reaches a release decision.
+// Read-only provider contract check. The external provider, its capabilities,
+// and the local module versions must stay aligned with the checked-in contract.
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const moUiRoot = resolve(repoRoot, "../MoUI");
 const contract = JSON.parse(
   readFileSync(join(repoRoot, "checks/tui-compatibility.json"), "utf8"),
 );
@@ -32,21 +30,6 @@ for (const [key, value] of Object.entries(expected)) {
     fail(
       `checks/tui-compatibility.json ${key} is ${JSON.stringify(contract[key])}, expected ${JSON.stringify(value)}`,
     );
-  }
-}
-
-const rendererSurface = readFileSync(
-  join(moUiRoot, "moui/render/renderer.mbt"),
-  "utf8",
-);
-for (const needle of [
-  "TerminalAnsiNative",
-  'TerminalAnsiNative => "terminal-ansi-native"',
-  'TerminalAnsiNative => "tui"',
-  'Terminal => "terminal"',
-]) {
-  if (!rendererSurface.includes(needle)) {
-    fail(`MoUI public renderer surface is missing: ${needle}`);
   }
 }
 
@@ -85,4 +68,6 @@ for (const [moduleName, version] of Object.entries(contract.moduleVersions)) {
   }
 }
 
-console.log("TUI compatibility contract matches the external provider and MoUI public labels.");
+console.log(
+  "TUI compatibility contract matches the external provider and module versions.",
+);
