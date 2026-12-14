@@ -3,8 +3,8 @@ name = "wzzc-dev/moui_tests"
 preferred_target = "native"
 
 import {
-  "wzzc-dev/moui@0.10.7",
-  "wzzc-dev/moui_terminal@0.10.7",
+  "wzzc-dev/moui@0.11.0",
+  "wzzc-dev/moui_terminal@0.11.0",
   "wzzc-dev/moui_tui_host@0.10.7",
   "wzzc-dev/moui_tui_renderer@0.10.7",
   "moonbitlang/async@0.22.5",

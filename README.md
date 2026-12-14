@@ -28,48 +28,30 @@ The main [MoUI](https://github.com/wzzc-dev/MoUI) repository keeps:
   label `terminal-ansi-native`, family `Terminal`, and short label `tui`
 
 There is intentionally no second copy of the terminal domain here. The external
-workspace consumes `wzzc-dev/moui@0.10.7` and
-`wzzc-dev/moui_terminal@0.10.7` from the sibling checkout.
+workspace consumes `wzzc-dev/moui@0.11.0` and
+`wzzc-dev/moui_terminal@0.11.0` from the Mooncakes registry.
 
-## Sibling MoUI checkout
+## Registry dependencies
 
-The workspace depends on a sibling checkout at this exact relative path:
-
-```text
-parent/
-  MoUI/
-  MoUI-TUI/
-```
-
-From `MoUI-TUI`'s parent directory:
+The workspace has no sibling checkout or local path override. A clone of this
+repository is self-contained:
 
 ```sh
-git clone https://github.com/wzzc-dev/MoUI.git MoUI
-git -C MoUI checkout 0df75b6d909d1d42229fc25105f9446ec81bb979
-git clone https://github.com/moui-mbt/moui_tui.git MoUI-TUI
+git clone https://github.com/moui-mbt/moui_tui.git
+cd moui_tui
+moon update
 ```
 
-The initial pin is MoUI `main` at
-`0df75b6d909d1d42229fc25105f9446ec81bb979`. The matching MoUI removal PR is
-open against that repository; until it merges, the pin still contains the TUI
-output modules. Advancing this pin after the removal merge is a deliberate
-follow-up, not something CI does automatically.
-
-Fail closed before MoonBit resolves modules:
-
-```sh
-node scripts/check-sibling-mo-ui.mjs --require-pinned
-```
-
-CI checks out the exact pinned SHA. There is no nightly drift job that advances
-the pin.
+MoUI dependencies are pinned exactly to `0.11.0`; no version ranges or local
+paths are used. MoonBit fetches the public packages into `.mooncakes/`, which is
+gitignored.
 
 ## Local commands
 
 Run from this repository's root:
 
 ```sh
-node scripts/check-sibling-mo-ui.mjs --require-pinned
+moon update
 node scripts/check-tui-compatibility.mjs
 moon fmt --check
 moon check --target native
@@ -94,9 +76,9 @@ runs the moved `moui_tests/tui_pty_smoke` gate with `TERM=xterm-256color`.
 
 The MoonBit test `moui_tests/tui_compatibility` constructs the real
 `@tui_renderer.ansi(...)` provider and compares its id, descriptor, backend and
-family labels with that file. The Node check also compares the file with the
-pinned sibling MoUI public enum/label surface. A label rename in MoUI therefore
-fails externally as well as in MoUI's own API checks.
+family labels with that file. The provider is resolved from the published
+`wzzc-dev/moui@0.11.0` package, so a registry dependency that breaks the public
+surface fails this test.
 
 ## PTY evidence boundary
 
@@ -121,7 +103,7 @@ Showcase app, and the equivalent projection coverage already exists in
 `moui_tui_renderer` tests. The Showcase app is intentionally not copied here.
 
 This repository does **not** publish, tag, or create releases without an owner
-decision. The existing `moui_tui_renderer` / `moui_tui_host@0.10.7` registry
-artifacts remain valid during the migration. A future release line and its
-automation are a separate owner decision; the README must not claim "no
-publish" while a package is being published.
+decision. The renderer and host remain versioned `0.10.7`; this dependency
+migration does not publish them. A future release line and its automation are a
+separate owner decision; the README must not claim "no publish" while a package
+is being published.

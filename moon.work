@@ -4,6 +4,4 @@ members = [
   "./examples/tui_layers",
   "./examples/counter",
   "./moui_tests",
-  "../MoUI/moui",
-  "../MoUI/moui_terminal",
 ]
