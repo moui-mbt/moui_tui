@@ -32,10 +32,6 @@ jobs:
         shell: bash
         run: sudo apt-get update && sudo apt-get install -y build-essential libwayland-dev libwayland-bin wayland-protocols
 
-      - name: Update MoonBit registry
-        shell: bash
-        run: sh scripts/ci-moon-update.sh
-
       - name: Cache MoonBit and dependencies
         uses: actions/cache@v5
         with:
@@ -45,6 +41,10 @@ jobs:
           key: ${{ runner.os }}-moui-tui-moon-${{ hashFiles('.moonbit-toolchain', 'moon.work', '**/moon.mod') }}
           restore-keys: |
             ${{ runner.os }}-moui-tui-moon-
+
+      - name: Update MoonBit registry
+        shell: bash
+        run: sh scripts/ci-moon-update.sh
 
       - name: Check provider compatibility contract
         shell: bash
@@ -94,10 +94,6 @@ jobs:
         shell: bash
         run: bash scripts/install-moonbit.sh
 
-      - name: Update MoonBit registry
-        shell: bash
-        run: sh scripts/ci-moon-update.sh
-
       - name: Cache MoonBit and dependencies
         uses: actions/cache@v5
         with:
@@ -107,6 +103,10 @@ jobs:
           key: ${{ runner.os }}-moui-tui-moon-${{ hashFiles('.moonbit-toolchain', 'moon.work', '**/moon.mod') }}
           restore-keys: |
             ${{ runner.os }}-moui-tui-moon-
+
+      - name: Update MoonBit registry
+        shell: bash
+        run: sh scripts/ci-moon-update.sh
 
       - name: Check provider compatibility contract
         shell: bash
