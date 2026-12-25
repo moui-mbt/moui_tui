@@ -28,8 +28,8 @@ The main [MoUI](https://github.com/wzzc-dev/MoUI) repository keeps:
   label `terminal-ansi-native`, family `Terminal`, and short label `tui`
 
 There is intentionally no second copy of the terminal domain here. The external
-workspace consumes `wzzc-dev/moui@0.11.0` and
-`wzzc-dev/moui_terminal@0.11.0` from the Mooncakes registry.
+workspace consumes `wzzc-dev/moui@0.11.3` and
+`wzzc-dev/moui_terminal@0.11.3` from the Mooncakes registry.
 
 ## Registry dependencies
 
@@ -42,7 +42,7 @@ cd moui_tui
 moon update
 ```
 
-MoUI dependencies are pinned exactly to `0.11.0`; no version ranges or local
+MoUI dependencies are pinned exactly to `0.11.3`; no version ranges or local
 paths are used. MoonBit fetches the public packages into `.mooncakes/`, which is
 gitignored.
 
@@ -77,7 +77,7 @@ runs the moved `moui_tests/tui_pty_smoke` gate with `TERM=xterm-256color`.
 The MoonBit test `moui_tests/tui_compatibility` constructs the real
 `@tui_renderer.ansi(...)` provider and compares its id, descriptor, backend and
 family labels with that file. The provider is resolved from the published
-`wzzc-dev/moui@0.11.0` package, so a registry dependency that breaks the public
+`wzzc-dev/moui@0.11.3` package, so a registry dependency that breaks the public
 surface fails this test.
 
 ## PTY evidence boundary

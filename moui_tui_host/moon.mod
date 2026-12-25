@@ -7,7 +7,7 @@ preferred_target = "native"
 supported_targets = "native"
 
 import {
-  "wzzc-dev/moui@0.11.0",
+  "wzzc-dev/moui@0.11.3",
   "wzzc-dev/moui_tui_renderer@0.10.7",
 }
 
